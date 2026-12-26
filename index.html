@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Shiva Pranoo S | Aspiring Data Analyst </title>
+  <meta name="description"
+    content="Portfolio of Shiva Pranoo S, a BSc Computer Science (Data Science) student in Chennai. Excel, SQL and Python projects and certifications.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F4F7FB;
+      --surface: #FFFFFF;
+      --ink: #14213D;
+      --muted: #53627C;
+      --line: #D0D9E8;
+      --accent: #1D4ED8;
+      --hl: #E0E9F8;
+      color-scheme: light;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    @media (prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0D1626;
+        --surface: #15223A;
+        --ink: #E8EEF9;
+        --muted: #9BAAC6;
+        --line: #26364F;
+        --accent: #7FA6FF;
+        --hl: #1B2C48;
+        color-scheme: dark;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0D1626;
+      --surface: #15223A;
+      --ink: #E8EEF9;
+      --muted: #9BAAC6;
+      --line: #26364F;
+      --accent: #7FA6FF;
+      --hl: #1B2C48;
+      color-scheme: dark;
+    }
+
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px)
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: inherit
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+      padding-bottom: 84px
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: env(safe-area-inset-top, 0px);
+      background: var(--surface);
+      z-index: 10
+    }
+
+    a {
+      color: var(--accent)
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px
+    }
+
+    .formula {
+      position: sticky;
+      top: env(safe-area-inset-top, 0px);
+      z-index: 9;
+      display: flex;
+      align-items: stretch;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+      font-size: 14px
+    }
+
+    .formula .ref {
+      padding: 8px 14px;
+      border-right: 1px solid var(--line);
+      min-width: 58px;
+      text-align: center;
+      color: var(--muted)
+    }
+
+    .formula .fx {
+      padding: 8px 12px;
+      border-right: 1px solid var(--line);
+      color: var(--accent);
+      font-style: italic
+    }
+
+    .formula .val {
+      padding: 8px 14px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 20px 24px
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 8vw, 3.8rem);
+      line-height: 1.05;
+      margin: 0 0 12px;
+      font-weight: 600;
+      letter-spacing: -.02em
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      margin: 0 0 16px;
+      font-weight: 600
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      margin: 0 0 6px;
+      font-weight: 600
+    }
+
+    .role {
+      font-size: 1.25rem;
+      color: var(--accent);
+      margin: 0 0 20px;
+      font-weight: 500
+    }
+
+    p {
+      margin: 0 0 16px;
+      max-width: 66ch
+    }
+
+    .muted {
+      color: var(--muted)
+    }
+
+    .js section[hidden] {
+      display: none
+    }
+
+    section {
+      margin-bottom: 32px
+    }
+
+    .sheet {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      margin: 8px 0 20px;
+      font-size: 16px
+    }
+
+    .sheet th,
+    .sheet td {
+      border: 1px solid var(--line);
+      padding: 10px 14px;
+      text-align: left;
+      vertical-align: top
+    }
+
+    .sheet thead th {
+      background: var(--hl);
+      font-weight: 600
+    }
+
+    .sheet td.num {
+      font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+      white-space: nowrap
+    }
+
+    .wrap {
+      overflow-x: auto
+    }
+
+    .project {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 20px;
+      margin-bottom: 20px
+    }
+
+    .project ul {
+      margin: 0 0 16px;
+      padding-left: 20px
+    }
+
+    .project li {
+      margin-bottom: 8px;
+      max-width: 62ch
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      background: var(--accent);
+      color: var(--bg);
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 4px
+    }
+
+    .btn:hover {
+      filter: brightness(1.1)
+    }
+
+    dl {
+      display: grid;
+      grid-template-columns: max-content 1fr;
+      gap: 10px 20px;
+      margin: 0
+    }
+
+    dt {
+      font-weight: 600
+    }
+
+    dd {
+      margin: 0
+    }
+
+    .tabs {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 9;
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      background: var(--hl);
+      border-top: 1px solid var(--line);
+      padding: 0 8px env(safe-area-inset-bottom, 0px)
+    }
+
+    .tabs a {
+      flex: none;
+      padding: 14px 18px;
+      color: var(--ink);
+      text-decoration: none;
+      border-right: 1px solid var(--line);
+      font-size: 15px
+    }
+
+    .tabs a[aria-current="page"] {
+      background: var(--surface);
+      font-weight: 600;
+      color: var(--accent);
+      box-shadow: inset 0 3px 0 var(--accent)
+    }
+
+    .tabs a:hover {
+      background: var(--surface)
+    }
+
+    .edu {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 14px 18px;
+      margin-bottom: 12px;
+    }
+
+    .edu h3 {
+      margin: 0 0 4px;
+    }
+
+    .edu p {
+      margin: 0 0 4px;
+    }
+
+    main {
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        font-size: 16px;
+      }
+
+      main {
+        padding: 28px 16px 24px;
+      }
+
+      .sheet {
+        font-size: 14px;
+      }
+
+      .sheet th,
+      .sheet td {
+        padding: 8px;
+      }
+
+      .sheet td.num {
+        white-space: normal;
+      }
+
+      dl {
+        grid-template-columns: 1fr;
+        gap: 2px 0;
+      }
+
+      dt {
+        margin-top: 12px;
+      }
+
+      .project {
+        padding: 14px;
+      }
+
+      .tabs a {
+        padding: 14px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main>
+    <section id="about">
+      <p><a class="btn" href="Shiva_PranooResume.pdf" target="_blank" rel="noopener">View / Download Resume</a></p>
+      <h1>Shiva Pranoo S</h1>
+      <p class="role">Aspiring Data Analyst · Open to IT and Software Internships</p>
+      <p>I’m a BSc Computer Science student (Data Science specialization) in Chennai. I like turning a messy sales
+        sheet into a dashboard that answers a business question. I work with Excel, SQL (MySQL) and Python basics, and I
+        hold
+        certifications in Google Analytics (GA4), Advanced Excel and SQL.</p>
+      <p>I’m looking for an analytics or software internship where I can work on real-time projects with Python, SQL,
+        Tableau and analytics tools.</p>
+      <h2>Education</h2>
+
+      <div class="edu">
+        <h3>BSc Computer Science with Data Science</h3>
+        <p>Prince Shri Venkateshwara Arts and Science College (University of Madras)</p>
+        <p class="muted">Final Year UG · 2024 – 2027 (expected) · <strong>76.83%</strong></p>
+      </div>
+
+      <div class="edu">
+        <h3>12th (PCM)</h3>
+        <p>Thiruvanchery Government Matriculation Higher Secondary School</p>
+        <p class="muted">2023 – 2024 · <strong>59%</strong></p>
+      </div>
+
+      <div class="edu">
+        <h3>10th</h3>
+        <p>Zion Matriculation Higher Secondary School</p>
+        <p class="muted">2021 – 2022 · <strong>65.8%</strong></p>
+      </div>
+      <p>
+        <a class="btn" href="#projects">See my project</a>
+      </p>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="project">
+        <h3>Superstore Sales Analysis Dashboard</h3>
+        <p class="muted">Tools: Excel (PivotTables, Pivot Charts, Slicers), MySQL</p>
+        <ul>
+          <li>Built an interactive Excel dashboard analysing $2.3M in total sales and profit across regions, categories
+            and sub-categories of the Superstore dataset.</li>
+          <li>Added Slicers so anyone can filter by region, quarter and category.</li>
+          <li>Imported and cleaned the 9,994-row, 21-column dataset in MySQL and ran SQL queries for sales and profit
+            analysis.</li>
+          <li>Found the West region leads in sales and the South trails. Flagged Furniture as an underperforming
+            category: high sales, but only a 2% profit margin.</li>
+        </ul>
+        <div class="wrap">
+          <table class="sheet">
+            <thead>
+              <tr>
+                <th>Finding</th>
+                <th>Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Total sales and profit analysed</td>
+                <td class="num">$2.3M</td>
+              </tr>
+              <tr>
+                <td>Highest-selling region: West</td>
+                <td class="num">$725K</td>
+              </tr>
+              <tr>
+                <td>Lowest-selling region: South</td>
+                <td class="num">$391K</td>
+              </tr>
+              <tr>
+                <td>Most profitable category: Technology</td>
+                <td class="num">$145K profit</td>
+              </tr>
+              <tr>
+                <td>Furniture profit margin</td>
+                <td class="num">2%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <a class="btn" href="https://github.com/shivapranoo2101/sales-insights-Excel-dashboard" target="_blank"
+          rel="noopener">View on GitHub</a>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <dl>
+        <dt>Excel</dt>
+        <dd>PivotTables, Pivot Charts, Slicers, Aggregate Functions, VLOOKUP and XLOOKUP</dd>
+        <dt>SQL</dt>
+        <dd>Basics, with MySQL and database management systems</dd>
+        <dt>Python</dt>
+        <dd>Basics</dd>
+        <dt>Tableau</dt>
+        <dd>Currently learning</dd>
+        <dt>Analysis</dt>
+        <dd>Data cleaning, data analysis, statistics, dashboard design</dd>
+        <dt>Support</dt>
+        <dd>Technical support</dd>
+        <dt>AI Tools</dt>
+        <dd>ChatGPT, Claude, Copilot, Gemini</dd>
+        <dt>Working style</dt>
+        <dd>Clear communication, problem solving, teamwork, quick learning, attention to detail</dd>
+      </dl>
+    </section>
+
+    <section id="certifications">
+      <h2>Certifications</h2>
+      <div class="wrap">
+        <table class="sheet">
+          <thead>
+            <tr>
+              <th>Certificate</th>
+              <th>Issued by</th>
+              <th>Proof</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Google Analytics (GA4)</td>
+              <td>Google Skillshop</td>
+              <td><a href="https://skillshop.credential.net/c6d2e15f-a31c-4bef-bdd4-a6fdd11d72d7#acc.KdRDNwqS"
+                  target="_blank" rel="noopener">View Link</a>
+              </td>
+
+            </tr>
+            <tr>
+              <td>Advanced Excel</td>
+              <td>Simplilearn</td>
+              <td><a href="https://simpli-web.app.link/e/MObHfpFS78b" target="_blank" rel="noopener">View Link</a>
+              </td>
+            </tr>
+            <tr>
+              <td>SQL and Relational Databases 101</td>
+              <td>IBM</td>
+              <td><a href="https://courses.cognitiveclass.ai/certificates/a1db7e00c1e740d486c150ca85c4759f"
+                  target="_blank" rel="noopener">View Link</a></td>
+            </tr>
+            <tr>
+              <td>Tata Data Visualisation Job Simulation: Empowering Business with Effective Insights</td>
+              <td> Forage </td>
+              <td><a
+                  href="https://www.theforage.com/completion-certificates/ifobHAoMjQs9s6bKS/MyXvBcppsW2FkNYCX_ifobHAoMjQs9s6bKS_6a0183dae8f4995a343e2018_1781097590292_completion_certificate.pdf"
+                  target="_blank" rel="noopener">View Link</a>
+              </td>
+
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Hiring for an IT internship in Tamil Nadu, Bangalore or Kerala? I’d be glad to talk.</p>
+      <p>Email: <a href="mailto:shivapranoo33340@gmail.com">shivapranoo33340@gmail.com</a></p>
+      <p><a class="btn" href="https://github.com/shivapranoo2101" target="_blank" rel="noopener">GitHub profile</a></p>
+      <p><a class="btn" href="https://www.linkedin.com/in/shivapranoo-s-7a4b4b1a/" target="_blank"
+          rel="noopener">LinkedIn profile</a></p>
+      <p class="muted">Based in Chennai, Tamil Nadu.</p>
+      <p class="muted">Languages: English, Tamil, Malayalam.</p>
+      <p class="muted">Interests: cricket, badminton, exploring datasets and building dashboards.</p>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="Sections">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <script>
+    (function () {
+      var names = ["about", "projects", "skills", "certifications", "contact"];
+      var formulas = {
+        about: '=ABOUT("Shiva Pranoo S")',
+        projects: '=PROJECTS(1)',
+        skills: '=SKILLS()',
+        certifications: '=COUNTA(CERTIFICATIONS)',
+        contact: '=CONTACT("GitHub", "LinkedIn", "Email")'
+      };
+      document.documentElement.classList.add("js");
+      var links = document.querySelectorAll(".tabs a");
+      function show() {
+        var n = (location.hash || "").replace("#", "");
+        if (names.indexOf(n) < 0) { n = "about"; }
+        names.forEach(function (id) {
+          document.getElementById(id).hidden = (id !== n);
+        });
+        links.forEach(function (a) {
+          if (a.getAttribute("href") === "#" + n) { a.setAttribute("aria-current", "page"); }
+          else { a.removeAttribute("aria-current"); }
+        });
+
+        window.scrollTo(0, 0);
+      }
+      window.addEventListener("hashchange", show);
+      show();
+    })();
+  </script>
+</body>
+
+</html>
