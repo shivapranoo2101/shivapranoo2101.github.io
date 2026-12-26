@@ -539,13 +539,13 @@
       var links = document.querySelectorAll(".tabs a");
       function show() {
         var n = (location.hash || "").replace("#", "");
-        if (names.indexOf(n) < 0) { n = "about"; }
+        if (names.indexOf(n) < 0) {n = "about";}
         names.forEach(function (id) {
           document.getElementById(id).hidden = (id !== n);
         });
         links.forEach(function (a) {
-          if (a.getAttribute("href") === "#" + n) { a.setAttribute("aria-current", "page"); }
-          else { a.removeAttribute("aria-current"); }
+          if (a.getAttribute("href") === "#" + n) {a.setAttribute("aria-current", "page");}
+          else {a.removeAttribute("aria-current");}
         });
 
         window.scrollTo(0, 0);
